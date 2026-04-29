@@ -202,7 +202,7 @@ scratch:
     dict_key: roboflow100
     with_seg_masks: ${scratch.enable_segmentation}
 
-  gradient_accumulation_steps: 2
+  gradient_accumulation_steps: 1
   train_batch_size: 1
   collate_fn:
     _target_: sam3.train.data.collator.collate_fn_api
@@ -226,7 +226,7 @@ trainer:
   seed_value: 123
   val_epoch_freq: 5
   mode: train
-  gradient_accumulation_steps: ${scratch.gradient_accumulation_steps}
+  gradient_accumulation_steps: 1
 
   distributed:
     backend: nccl
